@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriGuard AI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">🌾</div>
+        <div>
+          <h1>AgriGuard AI</h1>
+          <p>AI-Powered Crop & Climate Advisory</p>
+        </div>
+      </div>
+      <div class="status-chip" id="status-chip">Ready to support your fields</div>
+    </header>
+
+    <main class="main-grid">
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="eyebrow">Smarter field decisions for every farmer</p>
+          <h2>Turn field conditions into smarter farm decisions</h2>
+          <p>Upload a crop image, share your location, and get an AI-powered crop health and weather-aware action plan.</p>
+          <button class="primary-btn" id="hero-analyze-btn">Analyze My Crop</button>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-panel">
+            <div class="panel-row">
+              <div>
+                <label>Current site</label>
+                <strong id="hero-location">No location selected</strong>
+              </div>
+              <div>
+                <label>Weather now</label>
+                <strong id="hero-weather">Waiting for location</strong>
+              </div>
+            </div>
+            <div class="panel-metrics">
+              <div class="metric-card">
+                <span>Rain</span>
+                <strong id="hero-rain">--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Wind</span>
+                <strong id="hero-wind">--</strong>
+              </div>
+              <div class="metric-card">
+                <span>Temp</span>
+                <strong id="hero-temp">--</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="input-card" id="input-section">
+        <div class="section-header">
+          <div>
+            <h3>Field input</h3>
+            <p>Provide the crop leaf image and your location to unlock field intelligence.</p>
+          </div>
+          <span class="step-pill">3 steps</span>
+        </div>
+
+        <div class="input-steps">
+          <div class="step-card">
+            <h4>Step 1 — Upload crop image</h4>
+            <div class="upload-zone" id="upload-zone">
+              <div class="upload-icon">📷</div>
+              <p>Drag & drop a leaf photo or <span class="link-button" id="browse-btn">browse</span></p>
+              <button class="secondary-btn" id="camera-btn" type="button">Use Camera</button>
+              <input type="file" accept="image/*" id="image-input" hidden />
+            </div>
+            <div class="image-preview" id="image-preview">
+              <img id="preview-img" alt="Leaf preview" />
+              <p id="preview-text">No image selected yet.</p>
+            </div>
+          </div>
+
+          <div class="step-card">
+            <h4>Step 2 — Location</h4>
+            <label class="field-label">Village or city</label>
+            <input type="text" id="location-input" placeholder="Enter village / city" />
+            <div class="location-actions">
+              <button class="secondary-btn" id="detect-btn" type="button">Use My Location</button>
+              <span class="location-note" id="location-output">Latitude and longitude will appear here.</span>
+            </div>
+          </div>
+
+          <div class="step-card action-card">
+            <h4>Step 3 — Analyze</h4>
+            <p>Start the AI crop diagnosis and weather-aware guidance engine.</p>
+            <button class="primary-btn large" id="analyze-btn">Analyze Crop</button>
+            <div class="loader-panel hidden" id="loader-panel">
+              <div class="loader-line" id="loader-line">Preparing analysis...</div>
+              <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-card hidden" id="results-card">
+        <div class="results-header">
+          <div>
+            <h3>Your advisory is ready</h3>
+            <p>Review crop diagnosis, treatment advice, and the safest application window for your field.</p>
+          </div>
+          <span class="risk-badge" id="risk-indicator">Risk: LOW</span>
+        </div>
+
+        <div class="result-grid">
+          <article class="result-panel card-glow">
+            <div class="panel-title">Crop Health</div>
+            <div class="result-value" id="result-crop">-</div>
+            <div class="result-detail" id="result-disease">-</div>
+            <div class="result-detail" id="result-confidence">-</div>
+            <div class="result-detail" id="result-severity">-</div>
+          </article>
+
+          <article class="result-panel">
+            <div class="panel-title">AI Diagnosis</div>
+            <p id="diagnosis-summary">-</p>
+            <ul class="symptom-list" id="symptom-list"></ul>
+          </article>
+
+          <article class="result-panel">
+            <div class="panel-title">Treatment Plan</div>
+            <div class="treatment-block">
+              <h5>Immediate action</h5>
+              <p id="treatment-immediate">-</p>
+            </div>
+            <div class="treatment-block">
+              <h5>Recommended treatment</h5>
+              <p id="treatment-recommendation">-</p>
+            </div>
+            <div class="treatment-block">
+              <h5>Preventive measures</h5>
+              <p id="treatment-prevention">-</p>
+            </div>
+            <div class="treatment-block danger-block">
+              <h5>Things to avoid</h5>
+              <p id="treatment-avoid">-</p>
+            </div>
+          </article>
+
+          <article class="result-panel weather-panel">
+            <div class="panel-title">Weather Intelligence</div>
+            <div class="weather-snapshot">
+              <div>
+                <span>Condition</span>
+                <strong id="current-condition">-</strong>
+              </div>
+              <div>
+                <span>Temperature</span>
+                <strong id="current-temp">-</strong>
+              </div>
+              <div>
+                <span>Humidity</span>
+                <strong id="current-humid">-</strong>
+              </div>
+            </div>
+            <div class="weather-grid">
+              <div><span>Rain</span><strong id="current-rain">-</strong></div>
+              <div><span>Wind</span><strong id="current-wind">-</strong></div>
+              <div><span>Next rain</span><strong id="next-rain">-</strong></div>
+            </div>
+            <div class="forecast-strip" id="forecast-strip"></div>
+          </article>
+
+          <article class="result-panel action-window-card">
+            <div class="panel-title">Best time to act</div>
+            <div class="action-window" id="best-window">-</div>
+            <p id="window-reason">-</p>
+            <div class="alert-block" id="weather-alert">-</div>
+          </article>
+        </div>
+
+        <div class="history-panel">
+          <h4>Advisory History</h4>
+          <div class="history-list" id="history-list"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
